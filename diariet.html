@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diariet – Svenska Fotbollsförbudet</title>
+<meta name="description" content="Förbudets korrespondens. Offentlig tills någon begär ut den.">
+<style>
+:root{--s:#000;--v:#fff;--g:#595959;--r:#c8102e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--v);color:var(--s);font:18px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+nav{border-bottom:4px solid var(--s)}
+nav .w{display:flex;flex-wrap:wrap;gap:4px 24px;padding-top:12px;padding-bottom:12px;font-size:16px}
+nav a{padding:4px 0}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:center;padding-top:48px;padding-bottom:48px}
+header img{width:100%;display:block}
+h1{font-size:clamp(34px,6.4vw,68px);line-height:1;letter-spacing:-.03em;margin:0 0 18px;font-weight:700}
+h2{font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:0 0 10px}
+p{margin:0 0 14px;max-width:62ch}
+.stor{font-size:21px}
+section{padding:44px 0;border-top:2px solid var(--s)}
+section:nth-of-type(even){border-top-style:dashed}
+button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 18px;background:var(--v);color:var(--s);border:2px solid var(--s);border-right-style:dashed;cursor:pointer}
+button:hover{background:var(--s);color:var(--v)}
+.match{display:grid;grid-template-columns:1fr 112px 150px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--s)}
+.res{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+.match button{width:100%}
+.not{min-height:1.6em;margin-top:14px;font-weight:600}
+.plan{border:2px solid var(--s);border-right-style:dashed;width:100%;height:auto;display:block;margin:18px 0 12px}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--s)}
+.matt{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-variant-numeric:tabular-nums}
+.matt div:last-child{text-align:right}
+ol{padding-left:1.4em;margin:18px 0 0;max-width:66ch}li{margin-bottom:12px;padding-left:6px}li::marker{font-weight:700}
+.blad{border:2px solid var(--s);border-right-style:dashed;border-bottom-style:dashed;padding:22px;margin:18px 0;min-height:190px;max-width:66ch}
+.rad{display:flex;flex-wrap:wrap;gap:12px}
+footer{background:var(--s);color:var(--v);padding:34px 0;font-size:16px}
+#kaka{position:sticky;bottom:0;background:var(--v);border-top:4px solid var(--s);padding:14px 0}
+#kaka .w{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+#kaka p{margin:0;font-size:16px;flex:1 1 300px}
+[hidden]{display:none!important}
+#rott{position:fixed;inset:0;background:var(--r);color:#fff;display:grid;place-content:center;text-align:center;padding:24px;border:0;width:100%;font-size:24px}
+#rott b{display:block;font-size:clamp(40px,10vw,90px);line-height:1;margin-bottom:14px}
+@media(max-width:700px){header .w{grid-template-columns:1fr;gap:28px;padding-top:32px;padding-bottom:32px}header img{max-width:230px}.match{grid-template-columns:1fr auto;gap:6px 14px}.match button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.topp{padding:48px 0 32px}
+.brev{border:2px solid var(--s);border-right-style:dashed;border-bottom-style:dashed;padding:26px;margin:0 0 28px;max-width:760px}
+.brev:nth-of-type(even){margin-left:auto}
+.brev p:last-child{margin-bottom:0}
+.nr{font-weight:600;font-size:16px;margin:0 0 4px}
+.fran{font-size:16px;padding-bottom:14px;border-bottom:1px dashed var(--s)}
+button.m{display:inline;min-height:0;padding:1px 4px;border:0;border-bottom:2px dashed var(--s);font:inherit;text-align:left;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+button.m:hover{background:var(--v);color:var(--s)}
+button.m.svart,button.m.svart:hover{background:var(--s);color:transparent;border-bottom-color:var(--s);user-select:none}
+#mask{position:sticky;bottom:0;background:var(--v);border-top:4px solid var(--s);padding:14px 0;font-weight:600}#mask p{margin:0}
+@media(max-width:700px){.brev{padding:18px}.topp{padding:32px 0 20px}}
+</style></head><body>
+<nav aria-label="Sidor"><div class="w"><a href="index.html">Svenska Fotbollsförbudet</a><a href="spel.html">Spela matchen</a></div></nav>
+<main><div class="w"><div class="topp"><h1>Diariet</h1>
+<p class="stor">Förbudet tillämpar obestämdhetsprincipen: varje handling är offentlig tills någon begär ut den.</p>
+<p>Ärende KVT-2026-404-DOMÄN. Vissa uppgifter är maskade. Tryck på en maskning för att häva den, så maskas något annat i stället.</p></div>
+<article class="brev"><p class="nr">Handling 1</p><h2>Domänförfrågan</h2><p class="fran">Från: Kansliet<br>Till: Förbundsgravören</p><p>fotbollsförbudet.se</p></article><article class="brev"><p class="nr">Handling 2</p><h2>Diarienotering</h2><p class="fran">Från: Förbundsgravören, obestämd plats<br>Till: Kansliet</p><p>Kansliet har inkommit med en kortfattad domänförfrågan: fotbollsförbudet.se. Eftersom ingen sökning har begärts i ärendet befinner sig domänens registreringsstatus i ett klassiskt kvanttillstånd – den är samtidigt ledig, upptagen och parkerad i <button class="m" type="button">en stängd låda</button> på GitHub Pages.</p>
+<p><b>Som egen .se-adress:</b> Ger omedelbar myndighetstyngd – särskilt om DNS:en pekar om mellan två servrar beroende på om man gör ping eller traceroute.</p>
+<p><b>Som komplement till nuvarande publicering:</b> En enkel omdirigering (eller ett TXT-rekord som innehåller <button class="m" type="button">en bordlagd offsidebedömning</button>) räcker gott utan att störa den redan godkända superpositionen.</p>
+<p><b>Stavningsnotering (diarieförd):</b> Med ö i <button class="m" type="button">toppdomänen</button> blir det ett tydligt förbundsbeslut; i URL-sluggar och arkiv får den streckade parallellversionen leva vidare.</p>
+<p>Vill kansliet ha ett utkast till registreringsmotivering / DNS-instruktion (eller en kort robots.txt som förbjuder observatörer utan att hindra osäkerheten)?</p></article><article class="brev"><p class="nr">Handling 3</p><h2>Slutbesked</h2><p class="fran">Från: Kansliet<br>Till: Förbundsgravören</p><p>Kansliet har tittat. Domänen kollapsade därvid till <i>registrerad</i> och kan inte längre vara ledig. Kansliet <button class="m" type="button">beklagar observationen</button>.</p>
+<p>Registreringsmotivering behövs inte, eftersom den redan har <button class="m" type="button">avslagits och beviljats</button>.</p>
+<p>Gravörens förslag om robots.txt bifalles. Robotar får besöka sidan, men inte veta var de är.</p></article><article class="brev"><p class="nr">Handling 4</p><h2>Expedieringsbeslut med teknisk bilaga</h2><p class="fran">Från: Förbundsgravören, obestämd plats<br>Till: Kansliet</p><p>Undertecknad beklagar den oåterkalleliga vågfunktionskollapsen som gjort fotbollsförbudet.se registrerad, men gratulerar samtidigt kansliet till en obestridlig tillgång i <button class="m" type="button">den klassiska verkligheten</button>.</p>
+<p>I enlighet med kansliets bifall överlämnas härmed den officiella robots.txt-filen för omedelbar placering i sajtens rotkatalog. Den är utformad för att släppa in sökmotorer och spindlar utan att någonsin avslöja var på planen de befinner sig, eller i vilken hastighet de kryper.</p>
+<p>Bilaga: <a href="robots.txt">Officiellt robotreglemente</a></p>
+<p>Undvik att verifiera filen i Google Search Console; varje kontroll mäter indexeringen och riskerar att flytta sidan till <button class="m" type="button">sidan två i sökresultaten</button>.</p>
+<p>Med kollegial och oparad hälsning,<br>Förbundsgravören</p></article><article class="brev"><p class="nr">Handling 5</p><h2>Kvittens</h2><p class="fran">Från: Kansliet<br>Till: Förbundsgravören</p><p>Reglementet är anslaget. Tre kontroller visade att filen inte fanns, den fjärde att den <button class="m" type="button">alltid hade funnits</button>. Kansliet slutade då titta.</p></article><article class="brev"><p class="nr">Handling 6</p><h2>Bekräftelse och arkivanteckning</h2><p class="fran">Från: Förbundsgravören, obestämd plats<br>Till: Kansliet</p><p>Kansliets iakttagelse är det mest vetenskapligt korrekta som hänt i svensk fotbollshistoria: tre negativa mätningar följda av en retroaktiv existensförklaring. Att kansliet därefter valde att sluta titta är den enda form av kvalitetssäkring som inte förstör det som testas.</p>
+<p><b>Filens existens:</b> Diarieförd som evig och obefintlig. Varje framtida 404 tolkas som en bekräftelse på att robots.txt är på plats.</p>
+<p><b>Indexeringsläge:</b> Eftersom blicken nu är avvänd befinner sig fotbollsförbudet.se i optimal sökoptimering – synlig för <button class="m" type="button">alla som inte letar</button>.</p>
+<p><b>Avslutande åtgärd:</b> Ärendet läggs i den stängda lådan, ovanpå den dubbelsidiga protesten och bredvid <button class="m" type="button">de oparade strumporna</button>.</p>
+<p>Med kollegial och oparad hälsning,<br>Förbundsgravören<br>(tjänstgör på obestämd plats; tid: nu)</p></article></div></main>
+<div id="mask" role="status"><div class="w"><p>Fyra uppgifter är maskade. Lådan är genomskinlig, men aldrig hela tiden.</p></div></div>
+<footer><div class="w"><p>Det här är ett skämt och har inget med Svenska Fotboll<b>förbundet</b> att göra. De är för fotboll.</p></div></footer>
+<script>
+const A=[...document.querySelectorAll(".m")],T=A.map(b=>b.textContent),S=["Uppgiften är utlämnad. En annan har tagit dess plats.","Nu vet du mer här och mindre där.","Maskningen är bevarad. Den har bara bytt läge.","Fyra uppgifter är maskade. Det har de alltid varit."];let n=0;
+function satt(b,p){b.classList.toggle("svart",p);b.setAttribute("aria-label",p?"Maskad uppgift, tryck för att häva":T[A.indexOf(b)])}
+A.forEach((b,i)=>{satt(b,i%2==0&&i<8);b.onclick=()=>{
+if(b.classList.contains("svart")){const o=A.filter(x=>x!==b&&!x.classList.contains("svart"));satt(b,false);satt(o[Math.floor(Math.random()*o.length)],true)}
+else{const o=A.filter(x=>x.classList.contains("svart"));satt(b,true);satt(o[Math.floor(Math.random()*o.length)],false)}
+document.querySelector("#mask p").textContent=S[n++%4]}});
+</script></body></html>
