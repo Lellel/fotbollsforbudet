@@ -59,6 +59,7 @@ footer{background:var(--s);color:var(--v);padding:34px 0;font-size:16px}
 .fran{font-size:16px;padding-bottom:14px;border-bottom:1px dashed var(--s)}
 button.m{display:inline;min-height:0;padding:1px 4px;border:0;border-bottom:2px dashed var(--s);font:inherit;text-align:left;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 button.m:hover{background:var(--v);color:var(--s)}
+.a.svart{background:var(--s);color:transparent;cursor:pointer;user-select:none}
 button.m.svart,button.m.svart:hover{background:var(--s);color:transparent;border-bottom-color:var(--s);user-select:none}
 #mask{position:sticky;bottom:0;background:var(--v);border-top:4px solid var(--s);padding:14px 0;font-weight:600}#mask p{margin:0}
 @media(max-width:700px){.brev{padding:18px}.topp{padding:32px 0 20px}}
@@ -132,11 +133,18 @@ button.m.svart,button.m.svart:hover{background:var(--s);color:transparent;border
 <div id="mask" role="status"><div class="w"><p>Fyra uppgifter är maskade. Lådan är genomskinlig och opak.</p></div></div>
 <footer><div class="w"><p>Det här är ett skämt. Alla brev är påhittade, och sidan har inget med Svenska Fotboll<b>förbundet</b> att göra, och inte med något annat fotbollsförbund heller. De är för fotboll.</p></div></footer>
 <script>
-const A=[...document.querySelectorAll(".m")],T=A.map(b=>b.textContent),S=["Uppgiften är utlämnad. En annan har tagit dess plats.","Nu vet du mer här och mindre där.","Maskningen är bevarad. Den har bara bytt läge.","Fyra uppgifter är maskade. Det har de alltid varit."];let n=0;
-function satt(b,p){b.classList.toggle("svart",p);b.setAttribute("aria-label",p?"Maskad uppgift, tryck för att häva":T[A.indexOf(b)])}
-A.forEach((b,i)=>{satt(b,i%2==0&&i<8);b.onclick=()=>{
-if(b.classList.contains("svart")){const o=A.filter(x=>x!==b&&!x.classList.contains("svart"));satt(b,false);satt(o[Math.floor(Math.random()*o.length)],true)}
-else{const o=A.filter(x=>x.classList.contains("svart"));satt(b,true);satt(o[Math.floor(Math.random()*o.length)],false)}
-document.querySelector("#mask p").textContent=S[n++%4]}});
+const S=["Uppgiften är utlämnad. En annan har tagit dess plats.","Nu vet du mer här och mindre där.","Maskningen är bevarad. Den har bara bytt läge.","Fyra uppgifter är maskade. Det har de alltid varit."],ruta=document.querySelector("#mask");let n=0,sist=scrollY;
+document.querySelectorAll(".brev p,.brev li,.brev h2,.ar,.topp .stor").forEach(p=>{if(p.matches(".fot p:last-child"))return;
+const w=document.createTreeWalker(p,4),t=[];while(w.nextNode())if(!w.currentNode.parentElement.closest("a,button"))t.push(w.currentNode);
+t.forEach(x=>{const f=document.createDocumentFragment();x.data.split(/((?:[\p{L}\d-]{3,}) (?:[\p{L}\d-]{3,})|[\p{L}\d-]{5,})/u).forEach((d,i)=>{if(i%2){const e=document.createElement("span");e.className="a";e.textContent=d;f.append(e)}else f.append(d)});x.replaceWith(f)})});
+const A=[...document.querySelectorAll(".m,.a")],T=new Map(A.map(e=>[e,e.textContent])),svart=e=>e.classList.contains("svart"),slump=l=>l[Math.floor(Math.random()*l.length)];
+function satt(e,p){if(!e||svart(e)===p)return;e.classList.toggle("svart",p);if(p){e.setAttribute("aria-label","Maskad uppgift, tryck för att häva");if(e.matches(".a")){e.setAttribute("role","button");e.tabIndex=0}}else["aria-label","role","tabindex"].forEach(k=>e.removeAttribute(k))}
+function syns(){const b=ruta.getBoundingClientRect().top;return A.filter(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=b})}
+function fyra(){const v=syns(),i=new Set(v),ner=scrollY>=sist;sist=scrollY;A.forEach(e=>{if(svart(e)&&!i.has(e))satt(e,false)});
+let s=v.filter(svart);while(s.length<4){const l=v.filter(e=>!svart(e));if(!l.length)break;const fri=l.filter(e=>!s.some(x=>x.parentElement===e.parentElement)),k=fri.length?fri:l,h=Math.ceil(k.length/2);const e=slump(s.length<3?k:ner?k.slice(-h):k.slice(0,h));satt(e,true);s.push(e)}}
+function tryck(e){const v=syns().filter(x=>x!==e);if(svart(e)){const ny=slump(v.filter(x=>!svart(x)));satt(e,false);satt(ny,true)}else{satt(e,true);satt(slump(v.filter(svart)),false)}ruta.querySelector("p").textContent=S[n++%4]}
+document.addEventListener("click",x=>{const e=x.target.closest(".m,.a.svart");if(e)tryck(e)});
+document.addEventListener("keydown",x=>{if((x.key==="Enter"||x.key===" ")&&x.target.matches(".a.svart")){x.preventDefault();tryck(x.target)}});
+let vantar=0;const snart=()=>{if(!vantar)vantar=requestAnimationFrame(()=>{vantar=0;fyra()})};addEventListener("scroll",snart,{passive:true});addEventListener("resize",snart);addEventListener("load",snart);fyra();
 const O=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("sedd",x.isIntersecting)),{rootMargin:"-32% 0px -32% 0px"});document.querySelectorAll(".huv").forEach(x=>O.observe(x));
 </script></body></html>
