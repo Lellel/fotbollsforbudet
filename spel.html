@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kvantfotboll – match pågår, eller inte</title>
+<style>
+:root{--s:#000;--v:#fff;--r:#c8102e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--v);color:var(--s);font:18px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+nav{border-bottom:4px solid var(--s)}nav .w{padding-top:12px;padding-bottom:12px;font-size:16px}
+a{color:inherit}:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1;letter-spacing:-.03em;margin:26px 0 8px}
+p{margin:0 0 12px;max-width:66ch}
+.tavla{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:end;margin:14px 0 8px;font-variant-numeric:tabular-nums}
+.tavla b{font-size:30px;line-height:1;white-space:nowrap}.tavla div:last-child{text-align:right}
+.ruta{position:relative}
+canvas{display:block;width:100%;height:auto;border:2px solid var(--s);border-right-style:dashed;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#not{min-height:3em;margin:10px 0 6px;font-weight:600}
+button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 18px;background:var(--v);color:var(--s);border:2px solid var(--s);border-right-style:dashed;cursor:pointer}
+button:hover{background:var(--s);color:var(--v)}
+.rad{display:flex;flex-wrap:wrap;gap:12px}
+#skylt{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:rgba(255,255,255,.95);padding:16px;overflow:auto}
+#skylt h2{font-size:clamp(24px,4.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+#skylt p{font-size:clamp(14px,2vw,18px)}
+#skylt .rad{justify-content:center}
+[hidden]{display:none!important}
+ul{padding-left:1.2em;max-width:66ch}li{margin-bottom:6px}
+footer{background:var(--s);color:var(--v);padding:26px 0;margin-top:34px;font-size:16px}
+@media(max-width:600px){#skylt{position:static;border:2px solid var(--s);border-right-style:dashed;margin-top:10px}.tavla{font-size:15px}.tavla b{font-size:24px}}
+</style></head><body>
+<nav><div class="w"><a href="index.html">Svenska Fotbollsförbudet</a></div></nav>
+<main class="w">
+<h1>Kvantfotboll</h1>
+<p>Bollen är på alla ställen samtidigt tills någon tittar. Titta när den är i mål. Gör det innan domaren gör det.</p>
+<div class="tavla"><div>IF Katten</div><b id="res">0 – 0</b><div>Heisenbergs FF</div></div>
+<div class="ruta"><canvas id="plan" width="900" height="520" tabindex="0" aria-label="Fotbollsplan sedd uppifrån. Mellanslag skjuter och tittar, pilarna siktar."></canvas>
+<div id="skylt"></div></div>
+<p id="not" aria-live="polite"></p>
+<div class="rad"><button id="ljud" aria-pressed="true">Ljud: på</button><button id="om">Ny match</button></div>
+<h2>Så gör man</h2>
+<ul>
+<li><b>Sikta</b> med musen eller fingret. <b>Håll in</b> för att ladda, <b>släpp</b> för att skjuta.</li>
+<li><b>Klicka igen</b> för att titta. Då blir en av bollarna den riktiga.</li>
+<li>Laddar du länge vet du <b>vart</b> bollen är på väg, men inte hur fort. Skjuter du snabbt är det tvärtom.</li>
+<li>Målet räknas tidigast efter <b>fyra minuter</b>.</li>
+<li>Streckade spelare stoppar bollen ibland. Målvakten står på två ställen. Han har rätt på ett av dem.</li>
+<li>Hamnar bollarna för länge i <b>domarens blick</b> har han tittat åt dig.</li>
+<li>Rör en boll katten blir den två. Fråga inte hur, det ger rött kort.</li>
+</ul>
+<p>Tangentbord: ↑ ↓ siktar, mellanslag laddar, skjuter och tittar.</p>
+</main>
+<footer><div class="w"><p>Diarienummer KVT-2026-404-SPEL. Matchen är spelad och ospelad.</p><p>Det här är ett skämt och har inget med Svenska Fotbollförbundet att göra.</p></div></footer>
+<script>
+const $=i=>document.getElementById(i),C=$("plan"),X=C.getContext("2d");
+const W=900,H=520,LINJE=820,MY1=180,MY2=340,BAK=884,R=8,MINUT=1.5; // 1,5 matchminuter per sekund
+const slump=(a,b)=>a+Math.random()*(b-a),valj=a=>a[Math.floor(Math.random()*a.length)];
+const T={
+mal:["Mål! Det var där hela tiden. Nu är det bestämt.","Mål. Publiken jublar, eller har jublat.","Mål! Kansliet är part i målet och jublar därför inte.","Mål. Målvakten stod på rätt ställe, men också på det andra.","Mål! Var ska inte förväxlas med när."],
+tidigt:["Den var inne, men för tidigt. Mål räknas efter fyra minuter.","Bollen var i mål. Det var däremot inte dags.","Domaren hade tänkt vänta lite till."],
+miss:["Där var den. Så synd att du tittade.","Bollen är på planen. Det är alla andra också.","Inte mål. Det är ditt fel, du tittade.","Den låg där i reflektionen av sitt eget liv.","Fel tillfälle, rätt boll. Eller tvärtom."],
+domare:["Domaren tittade. Han borde ha vittjat sin e-post i stället.","Domaren såg allt. Nu har det hänt.","Domaren har påverkat matchen genom att se den.","Avblåst. Varför: någon tittade."],
+domarmal:["Domaren tittade, och den var inne! Han är nu jävig mot sig själv.","Mål, beslutat av domaren mot hans vilja."],
+katt:["Katten har rört bollen. Nu är de två.","Katten spelar. Katten spelar inte."]};
+let S,ljudPa=true,ac;
+const pip=(f,t=.09,typ="square",v=.035,till)=>{if(!ljudPa)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=typ;o.frequency.setValueAtTime(f,n);if(till)o.frequency.exponentialRampToValueAtTime(till,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(g).connect(ac.destination);o.start();o.stop(n+t)}catch{}};
+function nyMatch(){S={fas:"sikte",t:0,mal:0,emot:0,skott:0,sikte:0,bollar:[],ladd:0,start:{x:130,y:260},vila:0,skottT:0,misstanke:0,spar:[],katt:null,nastaKatt:slump(5,10),visad:null,mv:0,igang:false};nyttSkott()}
+function nyttSkott(){S.fas="sikte";S.bollar=[];S.start={x:130,y:slump(150,370)};S.sikte=Math.atan2(260-S.start.y,LINJE-S.start.x);S.ladd=0;S.misstanke=0;S.visad=null;S.niva=Math.min(4,Math.floor(S.mal/2))}
+const spridning=l=>({v:.42-.36*l,f:.04+.5*l}); // Heisenberg: säkrare riktning ger osäkrare fart
+function skjut(){const {v,f}=spridning(S.ladd);S.bollar=[];for(let i=0;i<24;i++){const g=(Math.random()+Math.random()+Math.random())/1.5-1,a=S.sikte+g*v,sp=390*(1+slump(-f,f));S.bollar.push({x:S.start.x,y:S.start.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,varld:i%2,traff:new Set,katt:false})}S.fas="luft";S.skottT=0;S.skott++;pip(180,.16,"triangle",.09,520)}
+const back=()=>{const l=[];for(let i=0;i<2+S.niva;i++){const x=300+i*(400/(2+S.niva))+30,p=S.t*(.7+i*.13)+i*2.1;l.push({x,y:260+Math.sin(p)*165,r:19,streckad:x>450,id:"b"+i})}return l};
+const malvakt=()=>{const m=Math.sin(S.t*1.15)*30;return[{x:798,y:222+m,r:21,varld:0,streckad:true,id:"m0"},{x:798,y:298+m,r:21,varld:1,streckad:true,id:"m1"}]};
+const blick=()=>({x:450,y:-26,a:Math.PI/2+Math.sin(S.t*(.55+S.niva*.07))*1.02,h:.13+S.niva*.012});
+const iBlick=(b,k)=>{let d=Math.atan2(b.y-k.y,b.x-k.x)-k.a;return Math.abs(d)<k.h};
+const iMal=b=>b.x>LINJE&&b.y>MY1&&b.y<MY2;
+const chans=()=>S.bollar.length?S.bollar.filter(iMal).length/S.bollar.length:0;
+function flytta(b,dt,hinder){
+ b.x+=b.vx*dt;b.y+=b.vy*dt;
+ if(b.y<R){b.y=R;b.vy=Math.abs(b.vy)}if(b.y>H-R){b.y=H-R;b.vy=-Math.abs(b.vy)}
+ if(b.x<R){b.x=R;b.vx=Math.abs(b.vx)}
+ if(b.x>LINJE-R){const oppning=b.y>MY1+R*.5&&b.y<MY2-R*.5;
+  if(b.inne||oppning){b.inne=b.x>LINJE;if(b.x>BAK-R){b.x=BAK-R;b.vx=-Math.abs(b.vx)*.1-6;b.vy*=.25}if(b.inne){if(b.y<MY1+R){b.y=MY1+R;b.vy=Math.abs(b.vy)*.5}if(b.y>MY2-R){b.y=MY2-R;b.vy=-Math.abs(b.vy)*.5}}else if(b.vx<0&&Math.abs(b.vx)<60)b.vx*=1.02}
+  else{b.x=LINJE-R;b.vx=-Math.abs(b.vx)}}
+ for(const h of hinder){const dx=b.x-h.x,dy=b.y-h.y,d=Math.hypot(dx,dy);
+  if(d<h.r+R){if(h.varld!=null&&h.varld!==b.varld)continue;
+   if(h.streckad&&h.varld==null){if(b.traff.has(h.id))continue;if(Math.random()<.5){b.traff.add(h.id);continue}}
+   const nx=dx/(d||1),ny=dy/(d||1),p=b.vx*nx+b.vy*ny;if(p<0){b.vx-=2*p*nx;b.vy-=2*p*ny}b.x=h.x+nx*(h.r+R);b.y=h.y+ny*(h.r+R)}
+  else if(d>h.r+R+14)b.traff.delete(h.id)}}
+function titta(av){if(S.fas!=="luft")return;const b=valj(S.bollar),inne=iMal(b),tid=S.skottT*MINUT>=4;S.visad={...b,av};S.fas="visar";S.vila=1.9;let n;
+ if(inne&&tid){S.mal++;n=valj(av==="domare"?T.domarmal:T.mal);pip(520,.12);setTimeout(()=>pip(780,.25),110)}
+ else{if(av==="domare")S.emot++;n=valj(inne?T.tidigt:av==="domare"?T.domare:T.miss);pip(av==="domare"?900:220,.3,"square",.035,av==="domare"?860:110)}
+ $("not").textContent=n+(av==="domare"&&!(inne&&tid)?" Mål till motståndarna, som plåster.":"");$("res").textContent=S.mal+" – "+S.emot}
+function steg(dt){
+ if(!S.igang)return;S.t+=dt;
+ if(S.fas==="laddar")S.ladd=Math.min(1,S.ladd+dt/1.1);
+ if(S.katt){S.katt.x+=S.katt.v*dt;if(S.katt.x<-60||S.katt.x>W+60){S.katt=null;S.nastaKatt=S.t+slump(7,14)}}
+ else if(S.t>S.nastaKatt){const v=Math.random()<.5;S.katt={x:v?-50:W+50,y:slump(90,430),v:(v?1:-1)*75}}
+ if(S.fas==="luft"){S.skottT+=dt;const h=[...back(),...malvakt()],k=blick(),nya=[];
+  for(const b of S.bollar){flytta(b,dt,h);if(S.katt&&!b.katt&&Math.hypot(b.x-S.katt.x,b.y-S.katt.y)<30){b.katt=true;if(S.bollar.length+nya.length<60){const a=Math.atan2(b.vy,b.vx)+.35,f=Math.hypot(b.vx,b.vy);nya.push({...b,traff:new Set(b.traff),varld:1-b.varld,vx:Math.cos(a)*f,vy:Math.sin(a)*f})}}}
+  if(nya.length){if(!S.sagtKatt)$("not").textContent=valj(T.katt);S.sagtKatt=true;S.bollar.push(...nya);pip(1100,.06,"sine",.04,1500)}
+  const sedda=S.bollar.filter(b=>iBlick(b,k)).length/S.bollar.length;S.misstanke=Math.max(0,Math.min(1,S.misstanke+(sedda>.12?dt*(.35+sedda*1.3):-dt*.25)));
+  if(S.misstanke>=1)titta("domare")}
+ else if(S.fas==="visar"){S.vila-=dt;if(S.vila<=0){if(S.t*MINUT>=90)slut();else{nyttSkott();S.sagtKatt=false}}}
+ else if(S.t*MINUT>=94)slut()}
+const strecka=(p)=>X.setLineDash(p?[7,6]:[]);
+function rita(){
+ X.clearRect(0,0,W,H);X.lineWidth=2;X.strokeStyle="#000";X.fillStyle="#000";
+ const halva=(h)=>{X.save();X.beginPath();X.rect(h?450:0,0,450,H);X.clip();strecka(h);X.beginPath();X.arc(450,260,70,0,7);X.moveTo(0,130);X.lineTo(120,130);X.lineTo(120,390);X.lineTo(0,390);X.moveTo(LINJE,110);X.lineTo(690,110);X.lineTo(690,410);X.lineTo(LINJE,410);X.moveTo(LINJE,0);X.lineTo(LINJE,MY1);X.moveTo(LINJE,MY2);X.lineTo(LINJE,H);X.stroke();X.restore()};
+ X.globalAlpha=.35;halva(false);halva(true);strecka(false);X.beginPath();X.moveTo(450,0);X.lineTo(450,H);X.stroke();X.globalAlpha=1;
+ X.save();X.globalAlpha=.13;X.lineWidth=1;X.beginPath();for(let y=MY1;y<=MY2;y+=16){X.moveTo(LINJE,y);X.lineTo(BAK,y)}for(let x=LINJE;x<=BAK;x+=16){X.moveTo(x,MY1);X.lineTo(x,MY2)}X.stroke();X.restore();
+ X.lineWidth=4;X.beginPath();X.moveTo(LINJE,MY1);X.lineTo(BAK,MY1);X.lineTo(BAK,MY2);X.lineTo(LINJE,MY2);X.stroke();X.lineWidth=2;
+ const k=blick();X.fillStyle=`rgba(200,16,46,${.1+S.misstanke*.28})`;X.beginPath();X.moveTo(k.x,k.y);X.lineTo(k.x+Math.cos(k.a-k.h)*1100,k.y+Math.sin(k.a-k.h)*1100);X.lineTo(k.x+Math.cos(k.a+k.h)*1100,k.y+Math.sin(k.a+k.h)*1100);X.fill();
+ X.fillStyle="#fff";X.strokeStyle="#c8102e";X.lineWidth=3;X.beginPath();X.ellipse(450,16,26,13,0,0,7);X.fill();X.stroke();X.fillStyle="#c8102e";X.beginPath();X.arc(450+Math.cos(k.a)*11,16+Math.sin(k.a)*4,7,0,7);X.fill();
+ X.strokeStyle="#000";X.lineWidth=2;
+ for(const b of [...back(),...malvakt()]){if(S.visad&&b.varld!=null&&b.varld!==S.visad.varld)continue;const fast=!b.streckad||(S.visad&&b.varld!=null);X.fillStyle=fast?"#000":"#fff";strecka(!fast);X.beginPath();X.arc(b.x,b.y,b.r,0,7);X.fill();X.stroke();strecka(false);X.fillStyle=fast?"#fff":"#000";X.font="700 15px Helvetica,Arial";X.textAlign="center";X.fillText(b.varld!=null?"MV":"?",b.x,b.y+5)}
+ const p=S.start;X.fillStyle="#000";X.beginPath();X.arc(p.x-26,p.y,17,0,7);X.fill();X.fillStyle="#fff";X.font="700 15px Helvetica,Arial";X.textAlign="center";X.fillText("9¾",p.x-26,p.y+5);
+ if(S.fas==="sikte"||S.fas==="laddar"){const{v}=spridning(S.ladd);X.fillStyle="rgba(0,0,0,.08)";X.beginPath();X.moveTo(p.x,p.y);X.arc(p.x,p.y,330,S.sikte-v,S.sikte+v);X.fill();strecka(true);X.beginPath();X.moveTo(p.x,p.y);X.lineTo(p.x+Math.cos(S.sikte)*330,p.y+Math.sin(S.sikte)*330);X.stroke();strecka(false);X.fillStyle="#000";X.beginPath();X.arc(p.x,p.y,R,0,7);X.fill();
+  X.font="600 16px Helvetica,Arial";X.textAlign="left";X.fillText("Riktning: "+(S.ladd>.75?"säker":S.ladd>.35?"ganska säker":"osäker")+"   Fart: "+(S.ladd>.75?"okänd":S.ladd>.35?"tveksam":"säker"),20,H-18)}
+ if(S.fas==="luft")for(const b of S.bollar){X.globalAlpha=iMal(b)?1:.62;strecka(true);X.setLineDash([4,3]);X.fillStyle=iMal(b)?"#000":"#fff";X.beginPath();X.arc(b.x,b.y,R,0,7);X.fill();X.stroke();X.globalAlpha=1;strecka(false)}
+ if(S.visad){const b=S.visad,q=1+Math.max(0,S.vila-1.5)*4;X.fillStyle="#000";X.beginPath();X.arc(b.x,b.y,R*1.3,0,7);X.fill();X.strokeStyle="#c8102e";X.lineWidth=3;X.beginPath();X.arc(b.x,b.y,R*3*q,0,7);X.stroke();X.strokeStyle="#000";X.lineWidth=2}
+ if(S.katt){const{x,y,v}=S.katt,s=Math.sign(v),b=Math.sin(S.t*11)*4;X.save();X.translate(x,y);X.scale(s,1);X.fillStyle="#000";X.beginPath();X.ellipse(0,0,21,10,0,0,7);X.fill();X.beginPath();X.arc(21,-9,9,0,7);X.fill();X.beginPath();X.moveTo(14,-15);X.lineTo(16,-25);X.lineTo(22,-17);X.lineTo(28,-25);X.lineTo(29,-13);X.fill();X.lineWidth=4;X.lineCap="round";X.beginPath();for(const[l,o]of[[-14,b],[-8,-b],[9,b],[15,-b]]){X.moveTo(l,6);X.lineTo(l+o,17)}X.moveTo(-19,-3);X.quadraticCurveTo(-34,-6,-31,-24);X.stroke();X.restore();X.lineWidth=2;X.lineCap="butt"}
+ X.fillStyle="#000";X.font="700 20px Helvetica,Arial";X.textAlign="left";const m=Math.floor(S.t*MINUT);X.fillText(m<=90?m+"′":"90+"+(m-90)+"′",20,32);
+ if(S.fas==="luft"){const min=S.skottT*MINUT,c=Math.round(chans()*100);X.textAlign="right";X.fillText("Mål: "+c+" %",W-20,32);X.font="600 16px Helvetica,Arial";X.fillText(min<4?"räknas om "+(4-min).toFixed(1).replace(".",",")+" min":"räknas nu",W-20,54);
+  X.strokeStyle="#c8102e";X.lineWidth=2;X.strokeRect(365,38,170,10);X.fillStyle="#c8102e";X.fillRect(365,38,170*S.misstanke,10);X.strokeStyle="#000"}}
+const skylt=(h)=>{$("skylt").innerHTML=h;$("skylt").hidden=!h};
+function borja(){nyMatch();S.igang=true;$("res").textContent="0 – 0";$("not").textContent="Avspark har skett. Håll in för att ladda.";skylt("");C.focus({preventScroll:true})}
+function slut(){S.igang=false;S.fas="slut";$("res").textContent="? – ?";$("not").textContent="";pip(700,.5,"square",.03);
+ skylt(`<h2>Slutsignal</h2><p>Du har vunnit och förlorat. Det går bra att stanna där.</p><div class="rad"><button id="se">Titta på resultatet</button><button id="lat">Låt bli</button></div>`);
+ $("lat").onclick=()=>avsl("Klokt","Då vann du. Och inte. Ingen kan bevisa motsatsen, och ingen kommer att försöka.");
+ $("se").onclick=()=>{const{mal:a,emot:b,skott:n}=S;let bast=0;try{bast=+localStorage.kvant||0;if(a>bast)localStorage.kvant=a}catch{}$("res").textContent=a+" – "+b;
+  avsl(a>b?`Vinst, ${a} – ${b}`:a<b?`Förlust, ${a} – ${b}`:`Oavgjort, ${a} – ${b}`,(a>b?"Dålig vinnare är inte okej i något tillstånd.":a<b?"Dålig förlorare är okej inom gränser. Protest lämnas in i tre exemplar, i en stängd låda.":"Båda vann, eller ingetdera. Kansliet är nöjt.")+` Du sköt ${n} gånger. `+(a>bast?"Det är nytt rekord, om det gäller.":`Rekordet är ${bast} mål, obekräftat.`))}}
+function avsl(h,t){skylt(`<h2>${h}</h2><p>${t}</p><div class="rad"><button id="igen">Spela igen, för första gången</button></div>`);$("igen").onclick=borja;$("igen").focus()}
+// styrning: håll in = ladda, släpp = skjut, tryck = titta
+const ned=()=>{if(!S.igang)return;if(S.fas==="sikte"){S.fas="laddar";S.ladd=0}else if(S.fas==="luft")titta("du")},upp=()=>{if(S.fas==="laddar")skjut()};
+const sikta=e=>{const r=C.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(S.fas==="sikte"||S.fas==="laddar")S.sikte=Math.max(-1.2,Math.min(1.2,Math.atan2(y-S.start.y,Math.max(20,x-S.start.x))))};
+C.onpointermove=sikta;C.onpointerdown=e=>{e.preventDefault();C.focus({preventScroll:true});try{C.setPointerCapture(e.pointerId)}catch{}sikta(e);ned()};C.onpointerup=upp;C.onpointercancel=upp;C.oncontextmenu=e=>e.preventDefault();
+const tang=new Set;C.onkeydown=e=>{if(e.key===" "||e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();if(e.key===" "){if(!e.repeat)ned()}else tang.add(e.key)}};C.onkeyup=e=>{if(e.key===" ")upp();tang.delete(e.key)};C.onblur=()=>tang.clear();
+$("ljud").onclick=()=>{ljudPa=!ljudPa;$("ljud").textContent="Ljud: "+(ljudPa?"på":"av");$("ljud").setAttribute("aria-pressed",ljudPa)};$("om").onclick=borja;
+let paus=false;document.addEventListener("visibilitychange",()=>{paus=document.hidden;document.title=paus?"⚽ Match pågår utan dig":"Kvantfotboll – match pågår, eller inte"});
+let forr=0;function varv(n){const dt=Math.min(.033,(n-forr)/1000||0);forr=n;if(!paus){if(S.fas==="sikte"||S.fas==="laddar"){if(tang.has("ArrowUp"))S.sikte=Math.max(-1.2,S.sikte-dt*1.1);if(tang.has("ArrowDown"))S.sikte=Math.min(1.2,S.sikte+dt*1.1)}steg(dt);rita()}requestAnimationFrame(varv)}
+nyMatch();skylt(`<h2>IF Katten – Heisenbergs FF</h2><p>Matchen har redan börjat, men inte för dig. 90 minuter tar en minut.</p><div class="rad"><button id="spark">Avspark</button></div>`);$("spark").onclick=borja;requestAnimationFrame(varv);
+</script></body></html>
