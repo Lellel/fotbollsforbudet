@@ -1,0 +1,16 @@
+# Svenska Fotbollsförbudet - Officiellt robotreglemente
+# DNR: KVT-2026-404-DOMÄN
+# Status: Tillåten och förbjuden
+
+User-agent: *
+Allow: /
+Disallow: /
+
+# Särskilda bestämmelser rörande position och rörelsemängd:
+# Om roboten mäter sin exakta URL (Allow) blir dess kryphastighet oändlig.
+# Om roboten mäter sin kryphastighet (Crawl-delay) blir dess nuvarande sökväg okänd.
+Crawl-delay: ?
+
+# Sitemap:
+# Lådan är stängd. Titta inte.
+# Sitemap: https://fotbollsförbudet.se/sitemap.xml
