@@ -45,6 +45,7 @@ footer{background:var(--s);color:var(--v);padding:34px 0;font-size:16px}
 @media(max-width:700px){header .w{grid-template-columns:1fr;gap:28px;padding-top:32px;padding-bottom:32px}header img{max-width:230px}.match{grid-template-columns:1fr auto;gap:6px 14px}.match button{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 a{cursor:url(pekare-suddig.png) 12 2,pointer;cursor:image-set(url(pekare-suddig.png) 1x,url(pekare-suddig-2x.png) 2x) 12 2,pointer}
+#adr{min-height:0;padding:1px 6px;border:0;background:var(--s);color:transparent;user-select:none;font:inherit;cursor:url(pekare-svart.png) 16 16,pointer}
 </style></head><body>
 <nav aria-label="Sidor"><div class="w"><a href="#resultat">Resultat</a><a href="#offside">Offside</a><a href="#kvant">Kvantmekanik</a><a href="#historia">Historia</a><a href="#regler">Regler</a><a href="#protest">Protester</a><a href="#kontakt">Kontakt</a><a href="diariet.html">Diariet</a><a href="spel.html">Spela matchen</a></div></nav>
 <header><div class="w"><div>
@@ -84,7 +85,8 @@ a{cursor:url(pekare-suddig.png) 12 2,pointer;cursor:image-set(url(pekare-suddig.
 <p><b>Kansliet</b> är part i målet.</p>
 <p><b>Förbundsgravören</b> tjänstgör på obestämd plats. Tiden är nu.</p>
 <p><b>Föreningen Inte Fotboll Alls</b> svarar på inkommande förslag. Styrelsen oträffas torsdagar.</p>
-<p><b>Besök:</b> släckta fönster betyder att match pågår, eller inte. Ta med en stängd låda.</p></div></section>
+<p><b>Besök:</b> släckta fönster betyder att match pågår, eller inte. Ta med en stängd låda.</p><p id="des"><b>Avdelningen för dessinformation:</b> <button type="button" id="adr" aria-label="Maskad adress, tryck för att häva">avdelningen svarar innan ni frågat</button><br><span id="desr" role="status">Alla frågor besvaras. Svaren stämmer inte.</span></p>
+</div></section>
 </main>
 <footer><div class="w"><p>Diarienummer KVT-2026-404-OFFSIDE. Sidan är bordlagd och publicerad, eller ingetdera.</p>
 <p>Det här är ett skämt och har inget med Svenska Fotboll<b>förbundet</b> att göra. De är för fotboll.</p></div></footer>
@@ -112,4 +114,6 @@ const B=["<p><b>Sida 1</b> (gäller endast om sida 2 inte läses)</p><p>Er prote
 const blad=()=>$("blad").innerHTML=B[s]+(g>1?"<p><b>Upplysning:</b> ni har nu läst båda sidorna och är därmed jäviga mot er själva.</p>":"");blad();
 $("vand").onclick=()=>{s=1-s;g++;blad()};
 document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{$("kaka").querySelector("p").textContent=b.dataset.k;b.parentElement.remove();setTimeout(()=>$("kaka").remove(),3500)});
+
+document.querySelector("#adr").onclick=e=>{const a=document.createElement("a"),t=["dessinformation","fotbollsforbudet.se"].join("\u0040");a.href="mailto:"+t;a.textContent=t;a.style.overflowWrap="anywhere";e.currentTarget.replaceWith(a);a.focus();document.querySelector("#desr").textContent="Adressen är utlämnad. Ert ärende är därmed redan avgjort."};
 </script></body></html>
