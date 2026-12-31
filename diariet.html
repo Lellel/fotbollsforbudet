@@ -54,6 +54,7 @@ footer{background:var(--s);color:var(--v);padding:34px 0;font-size:16px}
 @media(max-width:700px){.slut{flex-direction:column;align-items:flex-start}.st{align-self:flex-end;width:190px}}
 .ar{font-size:clamp(24px,4vw,38px);letter-spacing:-.02em;margin:12px 0 22px;overflow-wrap:anywhere}.brev+.ar{margin-top:64px}
 .fot{margin-top:22px;padding-top:16px;border-top:2px dashed var(--s);font-size:16px;line-height:1.5}
+.huv{transition:filter .6s}.huv.sedd{filter:blur(9px)}@media(prefers-reduced-motion:reduce){.huv{transition:none}}
 .huv{float:right;width:190px;height:auto;margin:-8px -8px 8px 20px}@media(max-width:700px){.huv{float:none;display:block;width:170px;margin:0 0 14px -6px}}.nr{font-weight:600;font-size:16px;margin:0 0 4px}
 .fran{font-size:16px;padding-bottom:14px;border-bottom:1px dashed var(--s)}
 button.m{display:inline;min-height:0;padding:1px 4px;border:0;border-bottom:2px dashed var(--s);font:inherit;text-align:left;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -133,4 +134,5 @@ A.forEach((b,i)=>{satt(b,i%2==0&&i<8);b.onclick=()=>{
 if(b.classList.contains("svart")){const o=A.filter(x=>x!==b&&!x.classList.contains("svart"));satt(b,false);satt(o[Math.floor(Math.random()*o.length)],true)}
 else{const o=A.filter(x=>x.classList.contains("svart"));satt(b,true);satt(o[Math.floor(Math.random()*o.length)],false)}
 document.querySelector("#mask p").textContent=S[n++%4]}});
+const O=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("sedd",x.isIntersecting)),{rootMargin:"-32% 0px -32% 0px"});document.querySelectorAll(".huv").forEach(x=>O.observe(x));
 </script></body></html>
