@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serietabellen – alla delar förstaplatsen</title>
+<meta name="description" content="Ingen match är spelad. Ordningen kan ändå ha ändrats. Ett skämt om kvantfotboll.">
+<link rel="icon" href="ikon-liten.png" type="image/png"><link rel="apple-touch-icon" href="ikon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="sv_SE"><meta property="og:site_name" content="Fotbollsförbudet"><meta property="og:title" content="Serietabellen – alla delar förstaplatsen"><meta property="og:description" content="Ingen match är spelad. Ordningen kan ändå ha ändrats."><meta property="og:url" content="https://xn--fotbollsfrbudet-htb.se/tabell.html"><meta property="og:image" content="https://xn--fotbollsfrbudet-htb.se/forhandsbild.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<style>
+:root{--s:#000;--v:#fff;--r:#c8102e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--v);color:var(--s);font:18px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+a{color:inherit;cursor:url(pekare-suddig.png) 12 2,pointer;cursor:image-set(url(pekare-suddig.png) 1x,url(pekare-suddig-2x.png) 2x) 12 2,pointer}:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+nav{border-bottom:4px solid var(--s)}nav .w{display:flex;flex-wrap:wrap;gap:4px 24px;padding-top:12px;padding-bottom:12px;font-size:16px}nav a{padding:4px 0}
+main{padding:48px 0}
+h1{font-size:clamp(34px,6.4vw,68px);line-height:1;letter-spacing:-.03em;margin:0 0 22px}
+p{margin:0 0 14px;max-width:62ch}
+table{width:100%;border-collapse:collapse;border:2px solid var(--s);border-right-style:dashed;margin:28px 0 14px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 10px;text-align:center;border-bottom:1px dashed var(--s)}
+thead th{border-bottom:2px solid var(--s);font-size:16px}
+th:nth-child(2),td:nth-child(2){text-align:left;width:60%}td:nth-child(2){font-weight:600}
+tr:last-child td{border-bottom:0}
+.ned td{background:repeating-linear-gradient(90deg,var(--r) 0 10px,transparent 10px 18px) 0 50%/100% 3px no-repeat}
+.bort td{color:transparent}.bort .ned td{background:none}
+button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 18px;background:var(--v);color:var(--s);border:2px solid var(--s);border-right-style:dashed;cursor:pointer}
+button:hover{background:var(--s);color:var(--v)}
+#not{min-height:3.1em;margin:14px 0 30px;font-weight:600}
+footer{background:var(--s);color:var(--v);padding:34px 0;font-size:16px}
+@media(max-width:560px){th,td{padding:10px 5px;font-size:16px}table{margin-top:20px}}
+</style></head><body>
+<nav aria-label="Sidor"><div class="w"><a href="./">Förstasidan</a><a href="diariet.html">Diariet</a><a href="spel.html">Spelet</a></div></nav>
+<main><div class="w">
+<h1>Serietabellen</h1>
+<p>Alla lag delar förstaplatsen. Ingen match är spelad, eftersom någon alltid har tittat.</p>
+<p>Ordningen gäller så länge du ser den.</p>
+<table><thead><tr><th scope="col">Plats</th><th scope="col">Lag</th><th scope="col"><abbr title="Spelade">S</abbr></th><th scope="col"><abbr title="Mål">M</abbr></th><th scope="col"><abbr title="Poäng">P</abbr></th></tr></thead><tbody id="tab"></tbody></table>
+<button type="button" id="bort">Titta bort</button><p id="not" role="status"></p>
+<p><b>Den röda streckade linjen</b> är nedflyttningsstrecket. Det går genom ett av lagen. Vilken sida laget ligger på avgörs när säsongen är slut, och den har inte börjat.</p>
+<p><b>Vid lika poäng</b> avgör målskillnaden. Vid lika målskillnad avgör poängen.</p>
+</div></main>
+<footer><div class="w"><p>Det här är ett skämt och har inget med Svenska Fotboll<b>förbundet</b> att göra. De är för fotboll.</p></div></footer>
+<script>
+const $=i=>document.getElementById(i),L=["Schrödingers BK","IF Katten","Lådans IK","Heisenbergs FF","Passiva Offside","FC Ingenting","IK Ofinns","Fel Port United","IF Obestämd","Slaskens GoIF"];
+const N=[(u,n)=>`${u} har klättrat till första plats. De låg på första plats.`,(u,n)=>`${n} har rasat till första plats. Tränaren sitter löst och kvar.`,(u,n)=>`Inget har hänt. ${u} protesterar mot det.`,(u,n)=>`${n} vann på bortaplan medan du tittade bort. Vinsten försvann när du kom tillbaka.`,(u,n)=>`${u} är seriesegrare. Det är ${n} också.`];
+let n=0,igang=false;
+function blanda(){const fore=L.join();do for(let i=L.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}while(L.join()===fore)}
+function rita(){$("tab").innerHTML=L.map((l,i)=>`<tr${i===7?' class="ned"':""}><td>1</td><td>${l}</td><td>0</td><td>0</td><td>0</td></tr>`).join("")}
+function klar(){blanda();rita();$("not").textContent=N[n++%N.length](L[0],L[9])}
+blanda();rita();
+$("bort").onclick=()=>{if(igang)return;igang=true;$("tab").classList.add("bort");$("not").textContent="Du tittar bort. Match pågår.";setTimeout(()=>{$("tab").classList.remove("bort");klar();igang=false},1500)};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)document.title="⚽ Match pågår";else{document.title="Serietabellen – alla delar förstaplatsen";if(!igang)klar()}});
+</script></body></html>
